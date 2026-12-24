@@ -1,0 +1,104 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.form {
+  flex: 2 1 460px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--bg-page);
+}
+
+.inputInvalid {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 20px;
+  font-size: 0.85rem;
+}
+
+.errorText {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.counter {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.counterOver {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.submitBtn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.submitBtn:disabled {
+  background-color: var(--border);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.summary {
+  flex: 1 1 260px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.successBox {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+}
