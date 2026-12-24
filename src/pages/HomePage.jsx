@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { fetchProducts } from '../api/client';
 import { useDebounce } from '../hooks/useDebounce';
 import { validatePriceRange } from '../utils/validators';
+import { useCart } from '../context/CartContext';
 import { FilterBar } from '../components/FilterBar/FilterBar';
 import { ProductCard } from '../components/ProductCard/ProductCard';
 import { Loader, ErrorState, EmptyState } from '../components/StatusView/StatusView';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
+  const { addToCart } = useCart();
   const [products, setProducts] = useState([]);
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
@@ -112,7 +114,27 @@ export function HomePage() {
         <div className={styles.grid}>
           {filteredProducts.map((product) => (
             <div key={product.id} className={styles.gridItem}>
-              <ProductCard product={product} />
+              <ProductCard
+                product={product}
+                actionSlot={
+                  <button
+                    type="button"
+                    disabled={!product.inStock}
+                    onClick={() => addToCart(product)}
+                    style={{
+                      padding: '7px 12px',
+                      border: 'none',
+                      borderRadius: '8px',
+                      backgroundColor: product.inStock ? 'var(--accent)' : 'var(--border)',
+                      color: product.inStock ? '#ffffff' : 'var(--text-muted)',
+                      cursor: product.inStock ? 'pointer' : 'not-allowed',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {product.inStock ? 'В корзину' : 'Нет'}
+                  </button>
+                }
+              />
             </div>
           ))}
         </div>

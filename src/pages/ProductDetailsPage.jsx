@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { fetchProductById } from '../api/client';
 import { formatPrice } from '../utils/formatters';
+import { useCart } from '../context/CartContext';
 import { Loader, ErrorState } from '../components/StatusView/StatusView';
 import styles from './ProductDetailsPage.module.css';
 
@@ -9,16 +10,15 @@ export function ProductDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const { addToCart } = useCart();
 
-  const [product, setProduct] = useState(location.state?.product || null);
-  const [status, setStatus] = useState(location.state?.product ? 'success' : 'loading');
+  const initialProduct = location.state?.product || null;
+  const [product, setProduct] = useState(initialProduct);
+  const [status, setStatus] = useState(initialProduct ? 'success' : 'loading');
   const [error, setError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
-    if (!product) {
-      setStatus('loading');
-    }
     setError('');
 
     fetchProductById(id, { signal: controller.signal })
@@ -80,6 +80,25 @@ export function ProductDetailsPage() {
               <strong>Статус:</strong> {product.inStock ? 'В наличии' : 'Нет в наличии'}
             </p>
             <p className={styles.desc}>{product.description}</p>
+
+            <div>
+              <button
+                type="button"
+                disabled={!product.inStock}
+                onClick={() => addToCart(product)}
+                style={{
+                  padding: '10px 18px',
+                  border: 'none',
+                  borderRadius: '8px',
+                  backgroundColor: product.inStock ? 'var(--accent)' : 'var(--border)',
+                  color: product.inStock ? '#ffffff' : 'var(--text-muted)',
+                  cursor: product.inStock ? 'pointer' : 'not-allowed',
+                  fontWeight: 600,
+                }}
+              >
+                {product.inStock ? 'Добавить в корзину' : 'Нет в наличии'}
+              </button>
+            </div>
           </div>
         </article>
       )}
