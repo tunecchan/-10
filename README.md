@@ -1,16 +1,57 @@
-# React + Vite
+# TechStore — Интернет-магазин (Вариант 1)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Одностраничное веб-приложение (SPA) интернет-магазина электроники и товаров, разработанное на React. Приложение поддерживает живой поиск с защитой от гонки запросов, комбинированную фильтрацию каталога, просмотр детальной карточки товара, управление корзиной с сохранением в `localStorage`, динамический расчёт скидки и НДС, а также оформление заказа с валидацией и поддержкой веб-доступности (a11y).
 
-Currently, two official plugins are available:
+## Технологический стек
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Ядро UI:** React 19, React DOM 19 (чистый JavaScript, ES2023+)
+- **Сборщик:** Vite
+- **Маршрутизация:** `react-router-dom`
+- **Стилизация:** CSS Modules (`*.module.css`), CSS-переменные (`:root`), CSS Grid (`grid-template-areas`), Flexbox
+- **Линтер:** `oxlint`
 
-## React Compiler
+## Реализованный функционал и карта маршрутов
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `/` (`HomePage`) — каталог товаров с живым поиском (`useDebounce` 300 мс + `AbortController`), фильтрами по категории, диапазону цен («от/до» с валидацией `min <= max`) и наличию.
+- `/product/:id` (`ProductDetailsPage`) — детальная страница товара с загрузкой по ID (`useParams`), быстрым предпросмотром (`useLocation`), кнопкой возврата (`useNavigate`) и добавлением в корзину.
+- `/cart` (`CartPage`) — корзина покупок с изменением количества (`+`/`−`), удалением позиций, очисткой и мемоизированным расчётом (`useMemo`) подытога, скидки (10% при заказе от 15 000 ₽) и НДС (20%).
+- `/checkout` (`CheckoutPage`) — управляемая форма оформления заказа (`noValidate`, проверка по `touched`/`onBlur` и `onSubmit`, мягкий лимит комментария 200 символов со счётчиком, `aria-invalid`, `aria-describedby`, `role="alert"`).
+- `*` (`NotFoundPage`) — страница 404 для несуществующих маршрутов.
 
-## Expanding the Oxlint configuration
+## Структура проекта
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `public/` — статические ассеты и SVG-заглушка (`placeholder.svg`) для товаров без изображения.
+- `src/api/` — клиент для работы с REST API (`client.js`) с поддержкой `AbortSignal`.
+- `src/components/` — переиспользуемые UI-компоненты (`Layout`, `FilterBar`, `ProductCard`, `StatusView`).
+- `src/context/` — глобальное состояние корзины (`CartContext.jsx`) с синхронизацией в `localStorage`.
+- `src/hooks/` — пользовательские хуки (`useDebounce.js`).
+- `src/pages/` — страницы маршрутов приложения.
+- `src/styles/` — глобальные CSS-переменные и базовый сброс стилей (`variables.css`).
+- `src/utils/` — чистые функции валидации (`validators.js`), расчётов (`calculations.js`) и форматирования (`formatters.js`).
+
+## Инструкция по запуску
+
+1. Клонируйте репозиторий и перейдите в папку проекта:
+   ```bash
+   git clone https://github.com
+   cd online-store
+   ```
+2. Установите зависимости:
+   ```bash
+   npm install
+   ```
+3. При необходимости скопируйте `.env.example` в `.env` (по умолчанию используется `https://dummyjson.com`).
+4. Запустите сервер разработки:
+   ```bash
+   npm run dev
+   ```
+5. Проверка линтером и сборка production-версии:
+   ```bash
+   npm run lint
+   npm run build
+   ```
+
+## Источник данных и сброс состояния
+
+- Каталог и карточки товаров загружаются из публичного REST API [DummyJSON](https://dummyjson.com).
+- Состояние корзины хранится в `localStorage` под ключом `techstore_cart_v1`. Чтобы сбросить корзину, нажмите кнопку «Очистить корзину» на странице `/cart` или удалите ключ через DevTools → Application → Local Storage.
